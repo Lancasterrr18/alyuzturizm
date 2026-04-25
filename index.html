@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO KURALLARI (Zorunlu SEO Etiketleri) -->
+    <title>Alyüz Turizm | Umre Turları Kocaeli</title>
+    <meta name="description" content="Kocaeli merkezli Alyüz Turizm ile güvenli ve huzurlu umre yolculuğu. Hemen WhatsApp’tan bilgi alın. TÜRSAB güvencesiyle hizmetinizdeyiz.">
+    <meta name="keywords" content="umre turu kocaeli, umre fiyatları, izmit umre şirketi, hac umre tur, alyüz turizm, umre paketleri">
+    <meta name="robots" content="index, follow"> <!-- Google indexlemesi için zorunlu -->
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome (İkonlar) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0a192f',
+                            navyLight: '#112240',
+                            gold: '#d4af37',
+                            goldHover: '#b5952f',
+                            white: '#ffffff',
+                            gray: '#f3f4f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Stiller ve Animasyonlar */
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider-slide {
+            min-width: 100%;
+            padding: 1rem;
+        }
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+            transform: scale(0.95);
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        /* Floating WhatsApp Animasyon */
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .btn-whatsapp-floating {
+            animation: pulse-whatsapp 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans bg-brand-gray text-gray-800 antialiased selection:bg-brand-gold selection:text-brand-navy">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="fixed w-full top-0 z-40 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-kaaba text-brand-gold text-3xl"></i>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-2xl text-brand-navy leading-none">Alyüz</span>
+                        <span class="text-xs font-semibold tracking-widest text-gray-500 uppercase">Turizm</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#turlar" class="text-brand-navy hover:text-brand-gold font-medium transition-colors">Umre Turları</a>
+                    <a href="#hizmetler" class="text-brand-navy hover:text-brand-gold font-medium transition-colors">Hizmetlerimiz</a>
+                    <a href="#neden-biz" class="text-brand-navy hover:text-brand-gold font-medium transition-colors">Neden Biz?</a>
+                    <a href="#referanslar" class="text-brand-navy hover:text-brand-gold font-medium transition-colors">Referanslar</a>
+                    <a href="#iletisim" class="text-brand-navy hover:text-brand-gold font-medium transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Header CTA -->
+                <div class="hidden md:flex">
+                    <a href="https://wa.me/905418944741?text=Merhaba,%20umre%20turları%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" 
+                       class="bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-bold py-2 px-6 rounded-full shadow-lg transition-all transform hover:scale-105 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Bilgi Al
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-navy hover:text-brand-gold focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-navy text-white pb-4 shadow-xl">
+            <a href="#turlar" class="block px-4 py-3 hover:bg-brand-navyLight border-b border-gray-700">Umre Turları</a>
+            <a href="#hizmetler" class="block px-4 py-3 hover:bg-brand-navyLight border-b border-gray-700">Hizmetlerimiz</a>
+            <a href="#neden-biz" class="block px-4 py-3 hover:bg-brand-navyLight border-b border-gray-700">Neden Biz?</a>
+            <a href="#referanslar" class="block px-4 py-3 hover:bg-brand-navyLight border-b border-gray-700">Referanslar</a>
+            <a href="#iletisim" class="block px-4 py-3 hover:bg-brand-navyLight">İletişim</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-20 pb-32 flex items-center min-h-[90vh] bg-brand-navy">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1565552643983-665ab15717db?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 alt="Mekke Kabe Görseli" 
+                 class="w-full h-full object-cover object-center opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-gold/20 text-brand-gold border border-brand-gold/50 font-semibold text-sm mb-6 uppercase tracking-wider">
+                TÜRSAB Güvencesiyle
+            </span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 drop-shadow-lg">
+                Güvenle <span class="text-brand-gold">Umre</span> Yolculuğu
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto font-light drop-shadow-md">
+                Yılların tecrübesi ile kutsal topraklara huzurlu, maneviyat dolu ve güvenilir bir yolculuk.
+            </p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
+                <a href="https://wa.me/905418944741?text=Merhaba,%20umre%20turları%20hakkında%20bilgi%20almak%20istiyorum." target="_blank"
+                   class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 px-8 rounded-full shadow-lg transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3 text-lg">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> WhatsApp'tan Bilgi Al
+                </a>
+                <a href="#turlar" 
+                   class="bg-white hover:bg-brand-gold text-brand-navy font-bold py-4 px-8 rounded-full shadow-lg transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3 text-lg border-2 border-white hover:border-brand-gold">
+                    <i class="fa-solid fa-kaaba"></i> Turları İncele
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEDEN BİZ (Trust Indicators) -->
+    <section id="neden-biz" class="py-16 bg-white relative -mt-16 z-20 mx-4 md:mx-auto max-w-7xl rounded-2xl shadow-xl">
+        <div class="px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy/5 rounded-full flex items-center justify-center mb-4 text-brand-gold">
+                        <i class="fa-solid fa-certificate text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">TÜRSAB Belgeli</h3>
+                    <p class="text-gray-600">Resmi ve onaylı, yasal güvence altında seyahat acentesi.</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy/5 rounded-full flex items-center justify-center mb-4 text-brand-gold">
+                        <i class="fa-solid fa-shield-halved text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Güvenilir Firma</h3>
+                    <p class="text-gray-600">Önce müşteri memnuniyeti ve güveni ilkesiyle hizmet veriyoruz.</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy/5 rounded-full flex items-center justify-center mb-4 text-brand-gold">
+                        <i class="fa-solid fa-users text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Tecrübeli Ekip</h3>
+                    <p class="text-gray-600">Kutsal topraklara hakim, deneyimli hoca ve rehber kadrosu.</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy/5 rounded-full flex items-center justify-center mb-4 text-brand-gold">
+                        <i class="fa-solid fa-map-location-dot text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Rehberli Hizmet</h3>
+                    <p class="text-gray-600">Tüm ibadetlerinizde yanınızda olan profesyonel rehberlik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UMRE TURLARI (EN KRİTİK BÖLÜM) -->
+    <section id="turlar" class="py-24 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold text-brand-navy mb-4">Umre Turlarımız</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 text-lg max-w-2xl mx-auto">Her bütçeye ve ihtiyaca uygun, ibadet odaklı özenle hazırlanmış umre programlarımız.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tur 1: 15 Günlük Umre -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 transition-transform hover:-translate-y-2 group relative">
+                    <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full z-10 animate-pulse">
+                        Erken Rezervasyon
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="15 Günlük Umre Programı" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-500"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-brand-gold font-bold text-sm mb-2"><i class="fa-regular fa-calendar-days mr-1"></i> 15 Günlük Program</div>
+                        <h3 class="text-2xl font-bold text-brand-navy mb-3">15 Günlük Umre Programı</h3>
+                        <ul class="text-gray-600 space-y-2 mb-6 text-sm">
+                            <li><i class="fa-solid fa-hotel text-brand-gold w-5"></i> 4 Yıldızlı Konforlu Otel</li>
+                            <li><i class="fa-solid fa-plane-departure text-brand-gold w-5"></i> Direkt Uçuş İmkanı</li>
+                            <li><i class="fa-solid fa-person-praying text-brand-gold w-5"></i> Diyanet Görevlisi Rehberliğinde</li>
+                        </ul>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-4">
+                            <span class="text-gray-500 text-sm font-medium">Fiyat bilgisi için lütfen iletişime geçin</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <button onclick="openModal('modal-standart')" class="w-full bg-gray-100 hover:bg-gray-200 text-brand-navy font-semibold py-3 rounded-xl transition text-center">
+                                Detayları İncele
+                            </button>
+                            <a href="https://wa.me/905418944741?text=Merhaba,%2015%20Günlük%20Umre%20programı%20hakkında%20bilgi%20ve%20rezervasyon%20için%20yazıyorum." target="_blank" 
+                               class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 rounded-xl transition flex justify-center items-center gap-2 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Yer Ayırt (WhatsApp)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tur 2: 20 Günlük Umre -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 transition-transform hover:-translate-y-2 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="20 Günlük Umre Programı" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-brand-gold font-bold text-sm mb-2"><i class="fa-regular fa-calendar-days mr-1"></i> 20 Günlük Program</div>
+                        <h3 class="text-2xl font-bold text-brand-navy mb-3">20 Günlük Umre Programı</h3>
+                        <ul class="text-gray-600 space-y-2 mb-6 text-sm">
+                            <li><i class="fa-solid fa-hotel text-brand-gold w-5"></i> Harem'e Yürüme Mesafesi Servisli Otel</li>
+                            <li><i class="fa-solid fa-utensils text-brand-gold w-5"></i> Sabah ve Akşam Yemeği</li>
+                            <li><i class="fa-solid fa-bus text-brand-gold w-5"></i> Lüks Araçlarla Transfer</li>
+                        </ul>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-100 pt-4">
+                            <span class="text-gray-500 text-sm font-medium">Fiyat bilgisi için lütfen iletişime geçin</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <button onclick="openModal('modal-ekonomik')" class="w-full bg-gray-100 hover:bg-gray-200 text-brand-navy font-semibold py-3 rounded-xl transition text-center">
+                                Detayları İncele
+                            </button>
+                            <a href="https://wa.me/905418944741?text=Merhaba,%2020%20Günlük%20Umre%20Programı%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" 
+                               class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 rounded-xl transition flex justify-center items-center gap-2 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Yer Ayırt (WhatsApp)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tur 3: 10 Günlük Umre -->
+                <div class="bg-brand-navy rounded-2xl shadow-2xl overflow-hidden border border-brand-gold/30 transition-transform hover:-translate-y-2 group relative">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-navy text-xs font-bold px-4 py-1 rounded-bl-lg z-10">
+                        Konforlu Seçenek
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1590076214815-381c8ea3bbbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="10 Günlük Umre Programı" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-80">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-brand-gold font-bold text-sm mb-2"><i class="fa-regular fa-calendar-days mr-1"></i> 10 Günlük Program</div>
+                        <h3 class="text-2xl font-bold text-white mb-3">10 Günlük Umre Programı</h3>
+                        <ul class="text-gray-300 space-y-2 mb-6 text-sm">
+                            <li><i class="fa-solid fa-hotel text-brand-gold w-5"></i> 5 Yıldızlı, Kabe Manzaralı Otel</li>
+                            <li><i class="fa-solid fa-bell-concierge text-brand-gold w-5"></i> Özel Asistan ve Karşılama</li>
+                            <li><i class="fa-solid fa-car text-brand-gold w-5"></i> Özel Araç ile Transferler</li>
+                        </ul>
+                        <div class="flex justify-between items-center mb-6 border-t border-gray-700 pt-4">
+                            <span class="text-gray-400 text-sm font-medium">Fiyat bilgisi için lütfen iletişime geçin</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <button onclick="openModal('modal-vip')" class="w-full bg-transparent border border-brand-gold hover:bg-brand-gold/10 text-brand-gold font-semibold py-3 rounded-xl transition text-center">
+                                Detayları İncele
+                            </button>
+                            <a href="https://wa.me/905418944741?text=Merhaba,%2010%20Günlük%20Umre%20Programı%20için%20rezervasyon%20yaptırmak%20istiyorum." target="_blank" 
+                               class="w-full bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-bold py-3 rounded-xl transition flex justify-center items-center gap-2 shadow-lg">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Yer Ayırt (WhatsApp)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DİĞER HİZMETLER -->
+    <section id="hizmetler" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-brand-navy mb-4">Diğer Hizmetlerimiz</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Yurt İçi Turlar -->
+                <div class="flex items-center p-6 bg-brand-gray rounded-2xl border border-gray-200">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md shrink-0 text-brand-navy">
+                        <i class="fa-solid fa-mountain-sun text-4xl"></i>
+                    </div>
+                    <div class="ml-6">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Yurt İçi Kültür Turları</h3>
+                        <p class="text-gray-600 text-sm">Karadeniz, Kapadokya, GAP ve Ege turları ile Türkiye'nin eşsiz güzelliklerini profesyonel rehberlerimizle keşfedin.</p>
+                    </div>
+                </div>
+
+                <!-- Yurt Dışı Turlar -->
+                <div class="flex items-center p-6 bg-brand-gray rounded-2xl border border-gray-200">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md shrink-0 text-brand-navy">
+                        <i class="fa-solid fa-earth-europe text-4xl"></i>
+                    </div>
+                    <div class="ml-6">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Yurt Dışı Turları</h3>
+                        <p class="text-gray-600 text-sm">Kudüs, Balkanlar ve Endülüs başta olmak üzere tarihi ve manevi değeri yüksek coğrafyalara özel grup seyahatleri.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÜŞTERİ GÜVENİ / REFERANSLAR (SLIDER) -->
+    <section id="referanslar" class="py-20 bg-brand-navy text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-white mb-4">Mutlu Misafirlerimiz</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto rounded"></div>
+                <p class="mt-4 text-gray-300 max-w-2xl mx-auto">Sizlerin duası ve memnuniyeti, bizim en büyük kazancımızdır.</p>
+            </div>
+
+            <!-- Slider Container -->
+            <div class="slider-container relative max-w-4xl mx-auto">
+                <div class="slider-track" id="testimonial-slider">
+                    
+                    <!-- Yorum 1 -->
+                    <div class="slider-slide">
+                        <div class="bg-brand-navyLight p-8 rounded-2xl border border-gray-700 text-center relative">
+                            <i class="fa-solid fa-quote-left text-4xl text-brand-gold/20 absolute top-6 left-6"></i>
+                            <div class="flex justify-center text-brand-gold mb-4 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-lg italic text-gray-300 mb-6 relative z-10">
+                                "Alyüz Turizm ile gerçekleştirdiğimiz umre yolculuğu tek kelimeyle kusursuzdu. Hocalarımızın ilgisi, otellerin temizliği ve transferler çok iyi planlanmıştı. Herkese tavsiye ederim."
+                            </p>
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center text-brand-navy font-bold text-xl">A</div>
+                                <div class="text-left">
+                                    <h4 class="font-bold text-white">Ahmet Yılmaz</h4>
+                                    <span class="text-xs text-brand-gold">15 Günlük Program Katılımcısı</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yorum 2 -->
+                    <div class="slider-slide">
+                        <div class="bg-brand-navyLight p-8 rounded-2xl border border-gray-700 text-center relative">
+                            <i class="fa-solid fa-quote-left text-4xl text-brand-gold/20 absolute top-6 left-6"></i>
+                            <div class="flex justify-center text-brand-gold mb-4 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-lg italic text-gray-300 mb-6 relative z-10">
+                                "Annemi ve babamı 10 günlük program ile gönderdik. Kendileri yaşlı olduğu için endişeliydik ama Alyüz ekibi o kadar ilgilendi ki gözümüz arkada kalmadı. Allah razı olsun."
+                            </p>
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center text-brand-navy font-bold text-xl">F</div>
+                                <div class="text-left">
+                                    <h4 class="font-bold text-white">Fatma K.</h4>
+                                    <span class="text-xs text-brand-gold">10 Günlük Program Misafiri</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yorum 3 -->
+                    <div class="slider-slide">
+                        <div class="bg-brand-navyLight p-8 rounded-2xl border border-gray-700 text-center relative">
+                            <i class="fa-solid fa-quote-left text-4xl text-brand-gold/20 absolute top-6 left-6"></i>
+                            <div class="flex justify-center text-brand-gold mb-4 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-lg italic text-gray-300 mb-6 relative z-10">
+                                "Kocaeli'den direkt gidişimiz ve oradaki karşılanmamız harikaydı. İlk umre deneyimimdi, rehber hocamızın anlatımlarıyla çok duygusal anlar yaşadık. Güvenilir adres."
+                            </p>
+                            <div class="flex items-center justify-center gap-4">
+                                <div class="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center text-brand-navy font-bold text-xl">M</div>
+                                <div class="text-left">
+                                    <h4 class="font-bold text-white">Mehmet D.</h4>
+                                    <span class="text-xs text-brand-gold">20 Günlük Program Misafiri</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider Controls -->
+                <button onclick="prevSlide()" class="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 md:-ml-12 bg-brand-gold text-brand-navy w-10 h-10 rounded-full flex items-center justify-center hover:bg-white transition z-20 shadow-lg">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 md:-mr-12 bg-brand-gold text-brand-navy w-10 h-10 rounded-full flex items-center justify-center hover:bg-white transition z-20 shadow-lg">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="py-20 bg-brand-gray relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                
+                <!-- İletişim Bilgileri -->
+                <div class="w-full lg:w-1/3 bg-brand-navy p-10 text-white flex flex-col justify-center">
+                    <h2 class="text-3xl font-serif font-bold mb-8">İletişime Geçin</h2>
+                    <p class="text-gray-300 mb-8 text-sm">Kutsal yolculuğunuz için hemen bizimle iletişime geçin. Ofisimize kahve içmeye bekleriz.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-location-dot text-brand-gold text-xl mt-1 w-8"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Adres</h4>
+                                <p class="text-gray-300 text-sm mt-1">İzmit / Kocaeli</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-phone text-brand-gold text-xl mt-1 w-8"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Telefon</h4>
+                                <p class="text-gray-300 text-sm mt-1">
+                                    <a href="tel:+905418944741" class="hover:text-brand-gold transition">0541 894 47 41</a><br>
+                                    <a href="tel:+905423459309" class="hover:text-brand-gold transition">0542 345 93 09</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fa-brands fa-whatsapp text-brand-gold text-xl mt-1 w-8"></i>
+                            <div>
+                                <h4 class="font-bold text-white">WhatsApp Hattı</h4>
+                                <a href="https://wa.me/905418944741?text=Merhaba,%20bilgi%20almak%20istiyorum." target="_blank" class="text-brand-gold hover:text-white text-sm mt-1 inline-block transition underline">
+                                    Hemen Mesaj Gönder
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps -->
+                <div class="w-full lg:w-2/3 h-96 lg:h-auto min-h-[400px]">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193393.22013890886!2d29.80556157143997!3d40.78161108204646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cb4f6613374241%3A0xc3f982eb426e2a22!2zxLB6bWl0L0tvY2FlbGk!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-navyLight pt-12 pb-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-kaaba text-brand-gold text-3xl"></i>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-2xl text-white leading-none">Alyüz</span>
+                        <span class="text-xs font-semibold tracking-widest text-brand-gold uppercase">Turizm</span>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 text-sm text-center md:text-left">
+                    &copy; <script>document.write(new Date().getFullYear())</script> Yusuf Alyüz Turizm. Tüm hakları saklıdır.
+                </p>
+                
+                <!-- Social -->
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-brand-navy flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-gold transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-brand-navy flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-gold transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON (Sabit) -->
+    <a href="https://wa.me/905418944741?text=Merhaba,%20umre%20turları%20hakkında%20bilgi%20almak%20istiyorum." 
+       target="_blank" 
+       class="fixed bottom-6 right-6 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl z-50 hover:bg-[#128C7E] transition-all transform hover:scale-110 btn-whatsapp-floating"
+       aria-label="WhatsApp İletişim">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- MODALLAR (Popuplar - Tur Detayları İçin) -->
+
+    <!-- Modal 1: 15 Günlük Umre -->
+    <div id="modal-standart" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 invisible">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl m-4 overflow-hidden relative">
+            <button onclick="closeModal('modal-standart')" class="absolute top-4 right-4 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-red-500 hover:text-white transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover" alt="15 Günlük Umre Programı">
+            <div class="p-6">
+                <h3 class="text-2xl font-bold text-brand-navy mb-2">15 Günlük Umre Programı Detayları</h3>
+                <p class="text-gray-600 mb-4 text-sm">Her dönem katılabileceğiniz manevi bir yolculuk... Yılın her anına özel hazırlanmış, konforun ön planda tutulduğu umre programımız.</p>
+                <ul class="space-y-3 text-sm text-gray-700 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Süre:</b> 15 Gün / 14 Gece</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Otel:</b> 4 Yıldızlı Konfor (Mekke ve Medine)</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Ulaşım:</b> THY / Pegasus ile Direkt Uçuşlar</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Yemek:</b> Açık Büfe Sabah Kahvaltısı ve Akşam Yemeği</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Hediye:</b> Umre Çantası, Zemzem (5LT), İhram/Şal</li>
+                </ul>
+                <a href="https://wa.me/905418944741?text=Merhaba,%2015%20Günlük%20Umre%20Programı%20hakkında%20daha%20detaylı%20bilgi%20ve%20fiyat%20alabilir%20miyim?" target="_blank" 
+                   class="block w-full bg-brand-navy hover:bg-brand-navyLight text-white font-bold py-3 rounded-xl transition text-center shadow-md">
+                    Hemen WhatsApp'tan Sor
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: 20 Günlük Umre -->
+    <div id="modal-ekonomik" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 invisible">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl m-4 overflow-hidden relative">
+            <button onclick="closeModal('modal-ekonomik')" class="absolute top-4 right-4 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-red-500 hover:text-white transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="p-6 pt-10">
+                <h3 class="text-2xl font-bold text-brand-navy mb-2">20 Günlük Umre Programı Detayları</h3>
+                <p class="text-gray-600 mb-4 text-sm">Bütçenizi sarsmadan, kaliteden ödün vermeden kutsal topraklara uzun süreli ziyaret fırsatı.</p>
+                <ul class="space-y-3 text-sm text-gray-700 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Süre:</b> 20 Gün</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Otel:</b> Harem'e ring servisli, temiz ve güvenli oteller</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Rehberlik:</b> Deneyimli diyanet görevlileri</li>
+                    <li><i class="fa-solid fa-check text-brand-gold w-5"></i> <b>Ziyaretler:</b> Mekke ve Medine tüm tarihi mekan gezileri</li>
+                </ul>
+                <a href="https://wa.me/905418944741?text=Merhaba,%2020%20Günlük%20Umre%20Programı%20hakkında%20daha%20detaylı%20bilgi%20alabilir%20miyim?" target="_blank" 
+                   class="block w-full bg-brand-navy hover:bg-brand-navyLight text-white font-bold py-3 rounded-xl transition text-center shadow-md">
+                    Hemen WhatsApp'tan Sor
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: 10 Günlük Umre -->
+    <div id="modal-vip" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 invisible">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl m-4 overflow-hidden relative">
+            <button onclick="closeModal('modal-vip')" class="absolute top-4 right-4 w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-red-500 hover:text-white transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-brand-navy p-6 pt-10 text-white rounded-t-2xl">
+                <h3 class="text-2xl font-bold text-brand-gold mb-2">10 Günlük Umre Programı Detayları</h3>
+                <p class="text-gray-300 text-sm">Zamanı kısıtlı olanlar ve üst düzey konfor arayanlar için özel tahsis edilmiş program.</p>
+            </div>
+            <div class="p-6">
+                <ul class="space-y-3 text-sm text-gray-700 mb-6 bg-brand-gold/10 p-4 rounded-xl border border-brand-gold/20">
+                    <li><i class="fa-solid fa-star text-brand-gold w-5"></i> <b>Süre:</b> 10 Günlük Hızlı ve Etkili Program</li>
+                    <li><i class="fa-solid fa-star text-brand-gold w-5"></i> <b>Otel:</b> 5 Yıldızlı, Kabe Manzaralı Lüks Oteller (Örn: Fairmont, Swissôtel)</li>
+                    <li><i class="fa-solid fa-star text-brand-gold w-5"></i> <b>Ulaşım:</b> Havalimanı - Otel arası Özel Araç</li>
+                    <li><i class="fa-solid fa-star text-brand-gold w-5"></i> <b>Rehberlik:</b> Kişiye/Aileye Özel Rehber Hoca</li>
+                </ul>
+                <a href="https://wa.me/905418944741?text=Merhaba,%2010%20Günlük%20Umre%20Programı%20hakkında%20daha%20detaylı%20bilgi%20ve%20müsaitlik%20durumu%20alabilir%20miyim?" target="_blank" 
+                   class="block w-full bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-bold py-3 rounded-xl transition text-center shadow-md">
+                    Hemen WhatsApp'tan Sor
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- Mobil Menü İşlemleri ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Menü linklerine tıklandığında menüyü kapat
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // --- Modal (Popup) İşlemleri ---
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('opacity-0', 'invisible');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Arkaplan kaydırmayı engelle
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            modal.classList.add('opacity-0', 'invisible');
+            document.body.style.overflow = 'auto'; // Arkaplan kaydırmayı aç
+        }
+
+        // Modal dışına tıklandığında kapatma
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                event.target.classList.add('opacity-0', 'invisible');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // --- Slider (Carousel) İşlemleri ---
+        const track = document.getElementById('testimonial-slider');
+        const slides = document.querySelectorAll('.slider-slide');
+        let currentIndex = 0;
+        let slideInterval;
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex === slides.length - 1) ? 0 : currentIndex + 1;
+            updateSlider();
+            resetInterval();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex === 0) ? slides.length - 1 : currentIndex - 1;
+            updateSlider();
+            resetInterval();
+        }
+
+        // Otomatik kaydırma
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 5000); // 5 saniyede bir değiştir
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Sayfa yüklendiğinde slider'ı başlat
+        document.addEventListener('DOMContentLoaded', startInterval);
+
+    </script>
+</body>
+</html>
